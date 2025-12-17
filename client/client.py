@@ -20,9 +20,15 @@ def is_git_url(value: str) -> bool:
 
 
 def clone_git_repo(repo_url: str) -> str:
-    temp_dir = tempfile.mkdtemp(prefix="mcp-git-")
+    WORKSPACE_ROOT = os.path.expanduser("~/Documents/analyser-mcp/workspaces")
+    os.makedirs(WORKSPACE_ROOT, exist_ok=True)
+
     repo_name = os.path.basename(repo_url).replace(".git", "")
-    target_path = os.path.join(temp_dir, repo_name)
+    target_path = os.path.join(WORKSPACE_ROOT, repo_name)
+
+    if os.path.exists(target_path):
+        print(f"[!] Repo already exists, reusing: {target_path}")
+        return target_path
 
     print(f"[*] Cloning git repo into {target_path}")
 
@@ -33,7 +39,6 @@ def clone_git_repo(repo_url: str) -> str:
     )
 
     if result.returncode != 0:
-        shutil.rmtree(temp_dir, ignore_errors=True)
         raise RuntimeError(f"Git clone failed:\n{result.stderr}")
 
     return target_path
@@ -96,10 +101,10 @@ def main():
         print(f"[ERROR] {e}")
         sys.exit(1)
 
-    finally:
+'''    finally:
         # Cleanup cloned repo
         if temp_git_dir:
-            shutil.rmtree(temp_git_dir, ignore_errors=True)
+            shutil.rmtree(temp_git_dir, ignore_errors=True) '''
 
 
 if __name__ == "__main__":

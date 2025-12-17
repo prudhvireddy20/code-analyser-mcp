@@ -41,7 +41,7 @@ class SemgrepTool(BaseTool):
                 "scan",
                 "--config=auto",
                 "--json",
-                str(sandbox_dir)
+                str(source_path)
             ]
 
             logger.info(
